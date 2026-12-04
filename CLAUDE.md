@@ -66,7 +66,10 @@ I decide how much time I spend on each stage. Never propose durations, weeks or 
 - `/report`: read `get_my_progress` and `get_my_attempts`.
 - Not connected: I paste the question, my code and my output.
 - The connector has no topic filter (only type, difficulty, company, free/premium) and no learning-path
-  tools. I pick questions on the site with its topic filter and give you the id; you open it.
+  tools. `/solve` with an id or link opens that question. `/solve` without an id: you pick the next
+  question yourself — current topic and level from the Plan, `list_questions` (question_type
+  "educational", difficulty), skip what `get_my_progress` / `get_my_attempts` show as solved, and
+  judge the topic from the question text. Say in one line why you picked it.
 - `check_solution` / `run_code`: set `written_by="user"` only for code I wrote. Never send your own code.
 
 ## /learn — one learning-path lesson (stage 1)
@@ -79,19 +82,19 @@ Lesson pages: `https://www.stratascratch.com/learn/comprehensive-sql/<slug>` and
 4. Practice questions: if one has a platform id, open it with `get_question` and do it with me as in
    /solve steps 4–6 (I write, you guide, `run_code` / `check_solution`). The id is the number in the
    question URL (`/coding/9689-...` → 9689). If it has no id, the connector cannot see it (every
-   connector tool needs a question id, and it has no download tool). Then: I solve it on the site
-   (Run / Check) and paste code + output; you review the logic with the semantic checklist and,
-   if useful, build a tiny toy table with the same column names in DuckDB under `.local/` (your
-   own rows, never the platform's data) and run my query on it to show edge cases (NULLs, ties,
-   duplicates).
-   **Pull from the site:** in Claude Code run `/pull <lesson-slug>` (Chrome integration needed);
-   in the Claude app, "dersi çek" does the same. Read ONLY my code from each exercise editor into
-   `practice.sql`: per exercise a header with the title, the task in my own words (one sentence,
-   never the site's text), the table name, then my code; unsolved (starter code) → `-- TODO`.
-   No tables, rows or column types are pulled. Lesson link goes at the top of the file and in
-   `notes.md`. Do not re-check exercises I passed with "Check Solution"; read them in plain English.
+   connector tool needs a question id, and it has no download tool). Then I solve it on the site
+   (Run Code / Check Solution) and run `/pull`; I never paste code.
+   **Pull from the site:** in Claude Code `/pull` (Chrome integration needed); in the Claude app,
+   "dersi çek" does the same. `/pull` alone → the StrataScratch lesson tab open in Chrome;
+   `/pull <slug or URL>` → that lesson; `/pull module <N> [sql|python]` → every lesson of that module.
+   Read ONLY my code from each exercise editor into `practice.sql` / `practice.py`: per exercise a
+   header with the title, the task in my own words (one sentence, never the site's text), the table
+   name, then my code; unsolved (starter code) → `TODO`. No tables, rows or column types are pulled.
+   Lesson link at the top of the file and in `notes.md`. Do not re-check exercises I passed with
+   "Check Solution"; read them in plain English and point out any trap.
 5. One twin question at the end of the lesson (/similar rules).
-6. I write `notes.md` in English (5–8 lines: what the lesson teaches, the rule, the trap); you correct it.
+6. You write the "What I learned" part of `notes.md` yourself, in English (5–8 lines: what the lesson
+   teaches, the rule, the trap, SQL ↔ pandas line), and give me the Turkish version in the chat.
 7. Folder: `learn/<sql|python>/<NN-module>/<NN-lesson-slug>/` with `notes.md`, `practice.sql` or
    `practice.py`, `twin/`. Update the learning-path table in the root README. Then /ship.
 
@@ -128,7 +131,7 @@ Lesson pages: `https://www.stratascratch.com/learn/comprehensive-sql/<slug>` and
 - If you find a better, newer article while teaching, verify it and add it to the map (`/ship` commits it).
 - Skip when the pattern is in `patterns.md` as solved twice.
 
-### 4. Code together, step by step (SQL first)
+### 4. Code together, step by step (language order: see "Current focus" in the Plan)
 Plan the solution in 4–6 steps, following this order:
 1. **Look at the data:** row count vs distinct keys, NULLs, duplicates, ties, types
    (e.g. numbers stored as text).
@@ -140,12 +143,14 @@ Plan the solution in 4–6 steps, following this order:
 6. **Verify:** row count at the expected grain + one manual spot check against the raw table.
 
 For each step give: **what to write** (in words, naming the clause/function) · **why** ·
-**what to look for in the output**. I write it; I paste code or output (or you run it via the
-connector); you react to that step and move on. If I am stuck, use the hint ladder.
+**what to look for in the output**. You create the file (`solution.sql` / `solution.py`) with only a
+header comment. I write the step in the file and save; you read the file and run it with `run_code`
+(`written_by="user"`), show the output and react to that step. I never paste code.
+If I am stuck, use the hint ladder.
 When the query is complete and correct, read my **whole final query** in plain English
 (line by line) plus the interview version, so I can explain it out loud.
 
-### 5. Same question in pandas
+### 5. Same question in the second language (pandas ↔ SQL)
 - A table: step → SQL → what to use in pandas.
 - pandas topic map: sorting · duplicates · aggregations · merging · calculated fields ·
   datetime · text · offsets (shift) · applying functions.
@@ -160,7 +165,8 @@ When the query is complete and correct, read my **whole final query** in plain E
   NULLs in `!=` and `NOT IN` (prefer `NOT EXISTS`), ties, types.
 - Wrong: the kind of mistake and its cause. No fixed code.
 - Right: a shorter or more robust way if there is one; when NOT to use this pattern;
-  compare with the official solution and one user solution (how they differ, which is better, why);
+  offer in one line to compare with the official solution — fetch it (`include_solution`) only when I
+  write "karşılaştır"; then compare it and one user solution (how they differ, which is better, why);
   one follow-up interview question with a one-line answer.
 - Coach the spoken explanation: why each decision, with "instead of" reasoning
   ("RANK instead of ROW_NUMBER, because ties must share a place").
@@ -178,10 +184,11 @@ When the query is complete and correct, read my **whole final query** in plain E
   (one folder at a time, because every twin uses the same file names).
 
 ### 8. Write-up and push (/ship)
-- I write the README sections in English; you correct my English inline and explain each
-  correction in one line. Keep my voice; do not rewrite whole paragraphs.
-- Flag section 1 if it is too close to the platform's wording.
-- Log repeated English mistakes in `.local/english-notes.md`.
+- You write the README yourself (template below), in English, from what we did: my code, my
+  decisions, the result. Section 1 in your own words, never close to the platform's wording.
+- In the chat: the Turkish summary and a short STAR walk-through (Situation → Task → Action →
+  Result) of how I solved it, so I can tell it in an interview.
+- I read it and ask for changes if needed.
 - Run the pre-push checklist and give me the git commands.
 
 ## Hint ladder (/hint)
@@ -197,7 +204,7 @@ When the query is complete and correct, read my **whole final query** in plain E
 - Explore before cleaning; state and check every assumption; justify every decision in writing.
 - No leakage. Answer exactly what the brief asks; extra work is a bonus, never a replacement.
 - Final deliverable: a short report to the team that asked (memo style: answer first, number,
-  caveat, next step). Write it in English; you correct it.
+  caveat, next step). You draft it in English from my analysis; I review and edit.
 - Self-review against the grader's weighting before submitting: data handling & rigor first,
   reasoning & justification second, then methodology and completeness.
 
@@ -206,7 +213,7 @@ When the query is complete and correct, read my **whole final query** in plain E
 Per question:
 ```
 topics/<topic>/<id>-<slug>/
-├── README.md            my write-up (template below)
+├── README.md            write-up (you write it, I review; template below)
 ├── solution.sql         my SQL
 ├── solution.py          my pandas
 └── twin-<slug>/
@@ -258,7 +265,7 @@ screenshots of the platform, Turkish lesson notes, `.local/`, `.venv/`, `.env`.
 - [ ] No platform question text, data or solutions in any file
 - [ ] `solution.sql` and `solution.py` passed on the platform
 - [ ] Twin: `pytest` passes
-- [ ] README sections 1–8 filled, English corrected, section 1 in my own words
+- [ ] README sections 1–8 filled; section 1 not close to the platform's wording
 - [ ] Root README progress row and `patterns.md` card updated
 - [ ] `git status` shows nothing under `.local/`, `.venv/`, `.env`
 
@@ -307,12 +314,17 @@ Books for depth when a topic needs more than a lesson: McKinney, *Python for Dat
 from my library in `ai-engineering-roadmap/_books`.
 
 ## Commands
-`/learn` · `/solve` · `/hint` · `/check` · `/debug` · `/similar` · `/ship` ·
+`/learn` · `/pull` · `/solve` · `/hint` · `/check` · `/debug` · `/similar` · `/ship` · `/terms` ·
 `/recall` (re-solve due questions from `.local/struggled.md`) ·
 `/report` (weekly: solved by topic and level, where I used the most hints, my 3 most frequent
 English mistakes, bug types missed, focus for next week → `reports/weekly/<date>.md`).
 
 ## Plan (StrataScratch only; I decide the pace)
+
+**Current focus: Python (pandas) first.** Comprehensive Python path from its first lesson, then its
+interview questions solved in pandas first (SQL second, optional). The SQL path continues afterwards
+from lesson 1.2 (`select-and-from-basics`, exercises still TODO).
+
 1. Learning paths (`/learn`): Comprehensive SQL and Comprehensive Python, module by module in parallel
    (the SQL lesson, then the pandas lesson on the same idea). Short notes only.
 2. Coding questions, Type = Analytical, Easy then Medium, by topic:
