@@ -1,6 +1,6 @@
 ENGLISH PHRASES (EN → TR)
 Words and sentence patterns I don't know, from reading StrataScratch.
-How: write the English phrase on a new line. Claude adds TR and EX under it.
+How: write the English phrase on a new line, then run /terms in Claude Code.
 
 ==================================================
 
@@ -8,5 +8,21 @@ Let's get something out of the way:
   TR  Önce şunu aradan çıkaralım / baştan netleştirelim:
   EX  Let's get something out of the way: SQL is not
       a programming language in the usual sense.
+
+--------------------------------------------------
+
+Marketing wants to know which customers haven't
+placed an order in the past 90 days.
+  TR  Pazarlama ekibi, son 90 günde hiç sipariş
+      vermemiş müşterilerin hangileri olduğunu
+      bilmek istiyor.
+  NOTE
+    - "wants to know which …" = "hangi … olduğunu
+      bilmek istiyor" (soru kalıbı, istek bildirir)
+    - "haven't placed an order" = "sipariş vermemiş"
+      (place an order = sipariş vermek)
+    - "in the past 90 days" = "son 90 günde"
+  EX  Finance wants to know which invoices haven't
+      been paid in the past 30 days.
 
 --------------------------------------------------
