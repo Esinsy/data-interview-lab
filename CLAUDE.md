@@ -77,8 +77,20 @@ Lesson pages: `https://www.stratascratch.com/learn/comprehensive-sql/<slug>` and
    in one continuous flow, with your own toy data; add the matching SQL ↔ pandas line.
 3. I read the lesson on the site.
 4. Practice questions: if one has a platform id, open it with `get_question` and do it with me as in
-   /solve steps 4–6 (I write, you guide, `run_code` / `check_solution`). If it has no id, I solve it on the
-   site and paste code + output.
+   /solve steps 4–6 (I write, you guide, `run_code` / `check_solution`). The id is the number in the
+   question URL (`/coding/9689-...` → 9689). If it has no id, the connector cannot see it (every
+   connector tool needs a question id, and it has no download tool). Then: I solve it on the site
+   (Run / Check) and paste code + output; you review the logic with the semantic checklist and,
+   if useful, build a tiny toy table with the same column names in DuckDB under `.local/` (your
+   own rows, never the platform's data) and run my query on it to show edge cases (NULLs, ties,
+   duplicates).
+   **Pull from the site (Claude app with the built-in browser, not Claude Code):** when I say
+   "dersi çek", open the lesson page (I am signed in), read my code from each exercise editor into
+   `practice.sql` (exercise title + table as comments, never the task text), click "Show all" and
+   "Toggle dTypes" for every table, save full tables as `.local/data/<table>.csv` and types in
+   `.local/data/schema.sql`, and put the column/type tables in `notes.md`. Do not re-check exercises
+   I already passed with "Check Solution"; just read them in plain English and note any trap.
+   Run locally: `python .local/data/run.py <file.sql>` (DuckDB on the local copies).
 5. One twin question at the end of the lesson (/similar rules).
 6. I write `notes.md` in English (5–8 lines: what the lesson teaches, the rule, the trap); you correct it.
 7. Folder: `learn/<sql|python>/<NN-module>/<NN-lesson-slug>/` with `notes.md`, `practice.sql` or
