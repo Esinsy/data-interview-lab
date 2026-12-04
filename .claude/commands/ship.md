@@ -1,4 +1,2 @@
-Run /ship from CLAUDE.md for what I just finished. $ARGUMENTS
-Write the README yourself in English (template in CLAUDE.md; section 1 in your own words), update
-patterns.md and the README progress tables, give me the Turkish summary and a short STAR walk-through
-in the chat, run the pre-push checklist, then give me the exact git commands. Do not commit or push.
+Flow 2, step 5 in CLAUDE.md. $ARGUMENTS
+Write the question's README.md yourself in English from _template.md (section 1 in your own words, never the platform's text). In chat: Turkish summary and a short STAR walk-through. Add a row to the README "Interview questions solved" table. Give me the git commands; do not commit.

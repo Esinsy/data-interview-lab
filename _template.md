@@ -1,7 +1,7 @@
 # <Short title in my words>
 
 **Source:** [StrataScratch #<id>](<link>) · <company> · <level>
-**Pattern:** <pattern> · **Languages:** SQL (PostgreSQL), pandas
+**Pattern:** <pattern> · **Language:** <pandas | SQL (PostgreSQL)>
 
 ## 1. The question in my own words
 ## 2. Business context
@@ -9,15 +9,10 @@
 ## 4. Expected output
 ## 5. Approach
 ## 6. Solution
-- SQL: [`solution.sql`](solution.sql) · pandas: [`solution.py`](solution.py)
-
-| SQL | pandas |
-|---|---|
-|  |  |
+- [`solution.py`](solution.py) or [`solution.sql`](solution.sql)
 
 ## 7. Result and interpretation
 ## 8. What I learned
 -
 - **Follow-up:** <question> → <one-line answer>
 
-**Twin question:** [<title>](twin-<slug>/)
