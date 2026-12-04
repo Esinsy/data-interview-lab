@@ -23,8 +23,9 @@ I decide how much time I spend on each stage. Never propose durations, weeks or 
 - `english_terminology.txt` is my EN → TR phrase list: everyday English words, idioms and
   sentence patterns I don't know from reading StrataScratch (not SQL column names or code terms).
   When I add a phrase with the other columns empty, fill in a natural Turkish meaning (the sense,
-  not word-for-word) and one simple English example sentence showing how it is used. Keep the
-  column layout. Do not add phrases I did not write unless I ask.
+  not word-for-word) and one simple English example sentence showing how it is used. Use the card layout:
+  phrase on its own line, then `  TR  …` and `  EX  …` (lines under ~55 chars), then a
+  `-----` separator. Do not add phrases I did not write unless I ask.
 - Everything written into files in this repo is in English (it goes to GitHub),
   except files under `.local/`.
 

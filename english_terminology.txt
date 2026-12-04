@@ -1,7 +1,12 @@
-English phrases — words and sentence patterns I don't know, from reading StrataScratch (EN → TR)
-How: write the English phrase on a new line, leave the rest empty. Claude fills in the Turkish
-meaning and a simple example sentence of how it is used.
+ENGLISH PHRASES (EN → TR)
+Words and sentence patterns I don't know, from reading StrataScratch.
+How: write the English phrase on a new line. Claude adds TR and EX under it.
 
-English phrase                          | Türkçe                                        | Example (how it's used)
-----------------------------------------|-----------------------------------------------|------------------------------------------------
-Let's get something out of the way:     | Önce şunu aradan çıkaralım / baştan netleştirelim: | Let's get something out of the way: SQL is not a programming language in the usual sense.
+==================================================
+
+Let's get something out of the way:
+  TR  Önce şunu aradan çıkaralım / baştan netleştirelim:
+  EX  Let's get something out of the way: SQL is not
+      a programming language in the usual sense.
+
+--------------------------------------------------
