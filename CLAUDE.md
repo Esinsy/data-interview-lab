@@ -84,13 +84,12 @@ Lesson pages: `https://www.stratascratch.com/learn/comprehensive-sql/<slug>` and
    if useful, build a tiny toy table with the same column names in DuckDB under `.local/` (your
    own rows, never the platform's data) and run my query on it to show edge cases (NULLs, ties,
    duplicates).
-   **Pull from the site (Claude app with the built-in browser, not Claude Code):** when I say
-   "dersi çek", open the lesson page (I am signed in), read my code from each exercise editor into
-   `practice.sql` (exercise title + table as comments, never the task text), click "Show all" and
-   "Toggle dTypes" for every table, save full tables as `.local/data/<table>.csv` and types in
-   `.local/data/schema.sql`, and put the column/type tables in `notes.md`. Do not re-check exercises
-   I already passed with "Check Solution"; just read them in plain English and note any trap.
-   Run locally: `python .local/data/run.py <file.sql>` (DuckDB on the local copies).
+   **Pull from the site:** in Claude Code run `/pull <lesson-slug>` (Chrome integration needed);
+   in the Claude app, "dersi çek" does the same. Read ONLY my code from each exercise editor into
+   `practice.sql`: per exercise a header with the title, the task in my own words (one sentence,
+   never the site's text), the table name, then my code; unsolved (starter code) → `-- TODO`.
+   No tables, rows or column types are pulled. Lesson link goes at the top of the file and in
+   `notes.md`. Do not re-check exercises I passed with "Check Solution"; read them in plain English.
 5. One twin question at the end of the lesson (/similar rules).
 6. I write `notes.md` in English (5–8 lines: what the lesson teaches, the rule, the trap); you correct it.
 7. Folder: `learn/<sql|python>/<NN-module>/<NN-lesson-slug>/` with `notes.md`, `practice.sql` or

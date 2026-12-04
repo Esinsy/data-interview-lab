@@ -26,3 +26,116 @@ placed an order in the past 90 days.
       been paid in the past 30 days.
 
 --------------------------------------------------
+
+which items get abandoned in carts.
+  TR  hangi ürünlerin sepette bırakıldığı
+      (alınmadan terk edildiği)
+  NOTE
+    - "which items …" = "hangi ürünlerin …" (dolaylı
+      soru: cümlenin içinde soru, sonda ? yok)
+    - "get abandoned" = "terk edilir / bırakılır"
+      (get + V3 = edilgen, "be" yerine; olayı,
+      bir şeyin başına geleni vurgular)
+    - "abandoned cart" = "terk edilmiş sepet"
+      (e-ticaret terimi: eklenip satın alınmayan)
+  EX  The team wants to see which emails get
+      ignored by new users.
+
+--------------------------------------------------
+
+Pull the data
+  TR  Veriyi çek / veriyi getir (bir kaynaktan
+      sorgu ile alıp kullanıma hazırlamak)
+  NOTE
+    - "pull" = "çekmek" (veritabanından, API'den
+      ya da bir rapordan almak; "extract" gibi)
+    - "pull the data" = "veriyi çekmek" (iş dilinde
+      çok yaygın; SQL sorgusu yazmak demektir)
+    - "pull a report / pull the numbers" = "rapor /
+      rakamları çıkarmak"
+  EX  Can you pull the sales data for last month
+      before the meeting?
+
+--------------------------------------------------
+
+figures out the most efficient way to get
+  TR  …almanın en verimli yolunu bulur / çözer
+  NOTE
+    - "figure out" = "çözmek, bulmak, anlamak"
+      (düşünerek bir sonuca varmak; phrasal verb)
+    - "the most efficient way to + V" = "…manın
+      en verimli yolu" (way to + fiil = …ma yolu)
+    - "to get" = "almak, elde etmek" (burada:
+      veriyi getirmek)
+  EX  The planner figures out the fastest way to
+      join the two tables.
+
+--------------------------------------------------
+
+Enough theory
+  TR  Bu kadar teori yeter / teoriyi bırakalım,
+      uygulamaya geçelim
+  NOTE
+    - "Enough + isim" = "… yeter / bu kadar … yeter"
+      (konuyu kapatıp sonrakine geçmek için)
+    - Genelde ardından gelir: "Let's write some
+      code." = "Hadi biraz kod yazalım."
+  EX  Enough planning. Let's run the query and see
+      what it returns.
+
+--------------------------------------------------
+
+The asterisk (*) is a wildcard
+  TR  Yıldız (*) işareti bir joker karakterdir
+      ("hepsi" anlamına gelir)
+  NOTE
+    - "asterisk" = "yıldız işareti" (*)
+    - "wildcard" = "joker (karakter)"; her şeyin
+      yerine geçen işaret (iskambildeki joker gibi)
+    - "X is a Y" = "X bir Y'dir" (tanım kalıbı)
+  EX  The percent sign (%) is a wildcard that
+      matches any text in a LIKE pattern.
+
+--------------------------------------------------
+
+As your queries get longer,
+  TR  Sorguların uzadıkça,
+  NOTE
+    - "As + cümle" = "…dıkça / …ken" (iki şey
+      birlikte değişir: biri artınca öteki de)
+    - "get + sıfat" = "…laşmak, …mek" (bir duruma
+      geçmek): get longer = uzamak
+    - Genelde devamı bir öneri: "…, it helps to
+      put each clause on its own line."
+  EX  As your tables get bigger, queries without
+      an index get slower.
+
+--------------------------------------------------
+
+Get in the habit of commenting on complex
+queries. Your future self will thank you when
+you revisit a query months later.
+  TR  Karmaşık sorgulara yorum yazmayı
+      alışkanlık haline getir. Aylar sonra bir
+      sorguya geri döndüğünde gelecekteki sen
+      sana teşekkür edecek.
+  NOTE
+    - "get in the habit of + V-ing" = "…mayı
+      alışkanlık haline getirmek"
+    - "comment on" = "…e yorum yazmak" (kodda:
+      açıklama satırı eklemek, -- veya #)
+    - "your future self will thank you" = "ileride
+      kendine minnettar olacaksın" (deyim)
+    - "revisit" = "tekrar bakmak, geri dönmek"
+    - "months later" = "aylar sonra"
+  EX  Get in the habit of checking row counts
+      after every join.
+
+--------------------------------------------------
+
+slightly
+  TR  biraz, hafifçe, azıcık (küçük bir fark)
+  EX  The two queries return slightly different
+      row counts because of NULLs.
+
+--------------------------------------------------
