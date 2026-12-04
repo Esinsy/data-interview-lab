@@ -1,0 +1,8 @@
+English terminology — terms I meet while reading StrataScratch (EN → TR)
+Format: one term per line → English term | Türkçe karşılığı | (optional) example from the lesson
+If I leave the Turkish side empty, Claude fills it in.
+
+English term                         | Türkçe                               | Example
+-------------------------------------|--------------------------------------|------------------------------
+column                               | sütun                                | SELECT column_1 FROM table_1
+
