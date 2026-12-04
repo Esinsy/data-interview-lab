@@ -1,8 +1,7 @@
-English terminology — terms I meet while reading StrataScratch (EN → TR)
-Format: one term per line → English term | Türkçe karşılığı | (optional) example from the lesson
-If I leave the Turkish side empty, Claude fills it in.
+English phrases — words and sentence patterns I don't know, from reading StrataScratch (EN → TR)
+How: write the English phrase on a new line, leave the rest empty. Claude fills in the Turkish
+meaning and a simple example sentence of how it is used.
 
-English term                         | Türkçe                               | Example
--------------------------------------|--------------------------------------|------------------------------
-column                               | sütun                                | SELECT column_1 FROM table_1
-
+English phrase                          | Türkçe                                        | Example (how it's used)
+----------------------------------------|-----------------------------------------------|------------------------------------------------
+Let's get something out of the way:     | Önce şunu aradan çıkaralım / baştan netleştirelim: | Let's get something out of the way: SQL is not a programming language in the usual sense.

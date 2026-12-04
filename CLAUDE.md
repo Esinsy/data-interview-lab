@@ -20,9 +20,11 @@ I decide how much time I spend on each stage. Never propose durations, weeks or 
   `df.groupby("column_1")["column_2"].sum()`, `for row in rows:`, `def count_orders(orders):`,
   never `df.groupby("sütun_1")` or `for satir in satirlar:`. Only the explanation around the
   code is Turkish.
-- `english_terminology.txt` is my EN → TR glossary from reading StrataScratch. When I add a
-  term with the Turkish side empty, fill in the Turkish meaning (and a short example in English
-  code if useful), keeping the column layout. Do not add terms I did not write unless I ask.
+- `english_terminology.txt` is my EN → TR phrase list: everyday English words, idioms and
+  sentence patterns I don't know from reading StrataScratch (not SQL column names or code terms).
+  When I add a phrase with the other columns empty, fill in a natural Turkish meaning (the sense,
+  not word-for-word) and one simple English example sentence showing how it is used. Keep the
+  column layout. Do not add phrases I did not write unless I ask.
 - Everything written into files in this repo is in English (it goes to GitHub),
   except files under `.local/`.
 
