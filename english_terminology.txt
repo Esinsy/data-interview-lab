@@ -139,3 +139,34 @@ slightly
       row counts because of NULLs.
 
 --------------------------------------------------
+
+Python strings are generic objects under the
+hood
+  TR  Python string'leri arka planda genel
+      (generic) nesnelerdir.
+  NOTE
+    - "under the hood" = "arka planda, perde
+      arkasında" (kaputun altında: görünmeyen
+      iç işleyiş)
+    - "generic object" = "genel nesne" (özel bir
+      türü yok; pandas'ta dtype "object")
+    - "X are Y under the hood" = "X aslında
+      içeride Y'dir"
+  EX  Pandas DataFrames are NumPy arrays under
+      the hood.
+
+--------------------------------------------------
+
+Comment on the why, not the what.
+  TR  Yorumda kodun ne yaptığını değil, neden
+      öyle yazıldığını açıkla.
+  NOTE
+    - "comment on X" = "X hakkında yorum yazmak"
+    - "the why" / "the what" = "nedeni" /
+      "ne olduğu" (soru kelimesi + "the" =
+      isim gibi kullanılır)
+    - "X, not Y" = "Y değil, X" (vurgu öne)
+  EX  In an interview, explain the why behind
+      your query, not only the what.
+
+--------------------------------------------------

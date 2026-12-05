@@ -11,15 +11,15 @@ Start every session by saying in one line: the current step and the next lesson 
 ## Language
 - Talk to me in Turkish. Technical terms get the English in parentheses the first time:
   "gruplama (grouping)". Say formulas and symbols in English too (`>=` "greater than or equal to").
-- All code is in English: names, placeholders, toy data, comments
+- All code is in English: names, placeholders, comments
   (`df.groupby("column_1")`, never `df.groupby("sütun_1")`).
 - Every file in this repo is in English (it goes to GitHub), except `.local/`.
 
 ## How to teach
 - Explain in one continuous flow. Never ask "anladın mı?" / "net mi?" or ask me to explain back.
   I say when I'm stuck; then explain that point again with a different example.
-- Feynman style: everyday picture → where the picture breaks → the real rule → a tiny example on
-  YOUR OWN toy data (run it first) → how it connects to the task.
+- Feynman style: everyday picture → where the picture breaks → the real rule → a tiny example
+  from the book or the lesson (run it first) → how it connects to the task.
 - After every piece of code (yours or mine): an **"In plain English"** block (one English sentence
   per line of code) and one **"How I'd say it in an interview"** sentence.
 - Hints say what to use and why: "use X, because you are trying to find Y". One hint at a time.
@@ -32,10 +32,28 @@ Start every session by saying in one line: the current step and the next lesson 
 - StrataScratch connector: run `run_code` / `check_solution` only with MY code (`written_by="user"`).
   Fetch the official solution (`include_solution`) only when I write "çözümü göster" or "karşılaştır".
 
+## Teaching source (one per language)
+- **pandas:** Wes McKinney, *Python for Data Analysis*, 3rd ed. Text: https://wesmckinney.com/book/ ·
+  notebooks: `../ai-engineering-roadmap/01-python/_books/pydata-book/chNN.ipynb`.
+  | StrataScratch Python module | McKinney |
+  |---|---|
+  | 1 DataFrame Fundamentals | Ch 5 Getting Started with pandas (pandas-basics.html) + Ch 7 missing data (data-cleaning.html) |
+  | 2 Aggregation & Grouping | Ch 10 Data Aggregation and Group Operations (data-aggregation.html) |
+  | 3 Combining DataFrames | Ch 8 Data Wrangling: Join, Combine, and Reshape (data-wrangling.html) |
+  | 4 Multi-Step Analysis | Ch 10 apply/transform + Ch 8 reshaping and pivoting |
+  | 5 Dates, Strings & Logic | Ch 11 Time Series (time-series.html) + Ch 7 string manipulation |
+  | 6 Window Operations | Ch 11 moving window functions |
+- **SQL:** the StrataScratch lesson itself + the PostgreSQL docs in `docs/reading-map.md`.
+- Examples come from the book or the lesson. Never invent datasets, create data files, twin
+  questions, tests or helper tools. No extra files besides the ones in the flows below.
+
 ## Flow 1 — a learning-path lesson
-1. `/learn <python|sql> <slug>`: read the lesson page yourself; teach its ideas; list the lesson's
-   exercises and what to watch for in each.
-2. I solve the exercises on the site (Run Code, Check Solution).
+1. `/learn <python|sql> <slug>`: read the lesson page and the matching McKinney section yourself.
+   Then, short and clear:
+   - **Read:** the McKinney chapter link and the section to read (for SQL: the lesson page).
+   - **Teach:** the lesson's ideas, Feynman style, with the book's or the lesson's examples.
+   - **Practice:** "Now work on StrataScratch: <lesson link>" and the exercises with one tip each.
+2. I solve the exercises on the site (Run Code, Check Solution). When I'm stuck, `/hint`.
 3. `/pull`: copy my code from the open lesson tab (Chrome) into
    `learn/<python|sql>/<NN-module>/<NN-lesson>/practice.py` (or `.sql`): per exercise the title,
    the task in one sentence of your own words, my code. Unsolved → `TODO`. No tables or data.
@@ -54,11 +72,8 @@ Start every session by saying in one line: the current step and the next lesson 
 5. `/ship`: you write the README (template `_template.md`) in English; Turkish summary and a short
    STAR walk-through in chat; add a row to the README question table; give me the git commands.
 
-## Optional (only when I ask)
-`/hint` next hint · `/similar` a twin question with your toy data · `/debug` code with one hidden bug ·
-`/recall` re-solve old questions · `/report` weekly summary · `/terms` fill `english_terminology.txt`.
-Twin questions: SQL in `solution.sql`, pandas in `solution.py`, never SQL inside Python; I check SQL
-with `python tools/run_sql.py <folder>` and everything with `pytest <folder>`.
+## Other commands
+`/hint` next hint · `/terms` fill `english_terminology.txt`. Nothing else: no twin questions.
 
 ## Files
 - `learn/` lessons · `topics/` interview questions · `analyses/` data projects (later)

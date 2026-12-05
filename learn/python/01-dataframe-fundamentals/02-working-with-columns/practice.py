@@ -6,14 +6,20 @@
 # Task (my words): show department and salary under new, readable column names.
 # Table: techcorp_workforce
 # =====================================================
-# TODO
+# Solution shown by Claude (I asked for the answer).
+import pandas as pd
+techcorp_workforce[["department", "salary"]].rename(columns={"department": "Team", "salary": "Annual Pay"})
 
 # =====================================================
 # Exercise 2: Add a Daily Salary Column
 # Task (my words): add a column with salary per day, then show name, salary and the new column.
 # Table: techcorp_workforce
 # =====================================================
-# TODO
+# My code (from chat; the final selection still misses the salary column).
+import pandas as pd
+
+techcorp_workforce["daily_salary"] = techcorp_workforce["salary"] / 365
+techcorp_workforce[["first_name", "daily_salary"]]
 
 # =====================================================
 # Exercise 3: Calculate a Salary Bonus
